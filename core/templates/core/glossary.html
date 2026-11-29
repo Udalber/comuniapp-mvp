@@ -1,0 +1,91 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Glosario — ComuniApp{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/glossary.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="glossary-page">
+  <div class="container">
+    <header class="glossary-page__header">
+      <h1 class="h1">Glosario y demostración del proyecto</h1>
+      <p class="text-secondary">
+        Términos técnicos del desarrollo de ComuniApp y video donde se explica la creación del sitio.
+      </p>
+    </header>
+
+    <section class="glossary-page__video card" aria-labelledby="demo-heading">
+      <h2 id="demo-heading" class="h2">Video de demostración</h2>
+      <p>
+        En este espacio se publica el video de la Actividad 4 (Diseño de aplicaciones web I),
+        donde se demuestra y explica la creación del sitio ComuniApp.
+      </p>
+      <div class="glossary-page__video-frame">
+        {# Reemplaza TU_ID_DE_YOUTUBE por el ID real del video cuando lo subas #}
+        <iframe
+          title="Demostración ComuniApp — Actividad 4"
+          src="https://www.youtube.com/embed/TU_ID_DE_YOUTUBE"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+      <p class="text-secondary text-body-small">
+        Si el video aún no carga, sustituye <code>TU_ID_DE_YOUTUBE</code> en la plantilla
+        <code>core/glossary.html</code> por el ID de tu video público.
+      </p>
+    </section>
+
+    <section class="glossary-page__terms" aria-labelledby="terms-heading">
+      <h2 id="terms-heading" class="h2">Términos técnicos</h2>
+      <div class="glossary-grid">
+        <article class="card" id="html5">
+          <h3 class="h3">HTML5</h3>
+          <p>Lenguaje de marcado que estructura las páginas: títulos, formularios, listas e imágenes.</p>
+        </article>
+        <article class="card" id="css3">
+          <h3 class="h3">CSS3</h3>
+          <p>Hojas de estilo para colores, tipografía Inter, espaciado y diseño responsive del sitio.</p>
+        </article>
+        <article class="card" id="javascript">
+          <h3 class="h3">JavaScript</h3>
+          <p>Interactividad en el navegador: menú, carrito, sugerencias de búsqueda y validaciones de interfaz.</p>
+        </article>
+        <article class="card" id="django">
+          <h3 class="h3">Django</h3>
+          <p>Framework web en Python usado en ComuniApp para vistas, plantillas, autenticación y modelos.</p>
+        </article>
+        <article class="card" id="hosting">
+          <h3 class="h3">Hosting</h3>
+          <p>Servicio donde se publica la aplicación. ComuniApp se despliega en un hosting gratuito (Render).</p>
+        </article>
+        <article class="card" id="wireframe">
+          <h3 class="h3">Wireframe / prototipo</h3>
+          <p>Maquetas previas en Figma (Actividad 2) que guiaron la estructura, colores y tipografía del MVP.</p>
+        </article>
+        <article class="card" id="mvp">
+          <h3 class="h3">MVP</h3>
+          <p>Producto mínimo viable: catálogo, login, carrito y checkout para el flujo del comprador.</p>
+        </article>
+        <article class="card" id="hdfs-nota">
+          <h3 class="h3">Arquitectura de la información</h3>
+          <p>Organización de contenidos y navegación para que el usuario encuentre libros y complete la compra.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="glossary-page__links card">
+      <h2 class="h2">Enlaces del sitio</h2>
+      <ul>
+        <li><a href="{% url 'core:home' %}">Inicio</a></li>
+        <li><a href="{% url 'catalog:index' %}">Catálogo</a></li>
+        <li><a href="{% url 'accounts:login' %}">Iniciar sesión</a></li>
+        <li><a href="{% url 'cart:detail' %}">Carrito</a></li>
+      </ul>
+    </section>
+  </div>
+</section>
+{% endblock %}

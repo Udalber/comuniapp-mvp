@@ -48,6 +48,9 @@
             <li>
               <a class="navbar__link" href="{% url 'catalog:index' %}">Catálogo</a>
             </li>
+            <li>
+              <a class="navbar__link" href="{% url 'core:glossary' %}">Glosario</a>
+            </li>
           </ul>
         </nav>
 
@@ -129,6 +132,7 @@
       <span class="site-footer__brand">ComuniApp</span>
       <p class="site-footer__copy">
         &copy; {% now "Y" %} ComuniApp — Librería Virtual Comunitaria. Universidad Iberoamericana.
+        · <a href="{% url 'core:glossary' %}">Glosario y video</a>
       </p>
     </div>
   </footer>

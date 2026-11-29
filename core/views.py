@@ -16,3 +16,8 @@ def home(request):
         "core/home.html",
         {"categories": categories},
     )
+
+
+def glossary(request):
+    """Glosario técnico + video de demostración (Actividad 4)."""
+    return render(request, "core/glossary.html")
